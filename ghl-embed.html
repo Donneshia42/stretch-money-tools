@@ -1,0 +1,2460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BNPL &amp; LLC Calculators | Stretch the Money, Honey</title>
+  <meta name="description" content="Free BNPL payoff planner and 50-state LLC cost estimator from Stretch the Money, Honey.">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#f6f0e4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;1,9..144,450;1,9..144,560&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+/* Stretch the Money, Honey — editorial money-tools stylesheet */
+:root {
+  --paper: #f6f0e4;
+  --paper-deep: #efe6d6;
+  --paper-darker: #e6d9c4;
+  --card: #fffbf5;
+  --ink: #24160f;
+  --ink-soft: #5b4636;
+  --ink-faint: #8a7462;
+  --honey: #b97820;
+  --honey-deep: #8d5812;
+  --honey-soft: #f3e2c4;
+  --terracotta: #a24b32;
+  --terracotta-soft: #f4e0d8;
+  --sage: #2f5d43;
+  --sage-soft: #dceadf;
+  --line: #e0d2be;
+  --line-strong: #cbb99e;
+  --focus: #8d5812;
+  --shadow: 0 1px 2px rgba(36, 22, 15, 0.06), 0 10px 28px rgba(36, 22, 15, 0.06);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font-serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --font-sans: "Figtree", "Source Sans 3", "Segoe UI", sans-serif;
+  --max: 1120px;
+  --article: 40rem;
+  --header-h: 4.25rem;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 0.75rem);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(185, 120, 32, 0.08), transparent 50%),
+    radial-gradient(900px 400px at 100% 0%, rgba(162, 75, 50, 0.05), transparent 45%),
+    var(--paper);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { max-width: 100%; display: block; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--honey-deep); text-underline-offset: 0.16em; }
+a:hover { color: var(--terracotta); }
+
+:focus-visible {
+  outline: 3px solid var(--honey);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ----- Header ----- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(246, 240, 228, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner,
+.wrap {
+  width: min(var(--max), calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--header-h);
+}
+
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--ink);
+  line-height: 1.05;
+}
+.wordmark-kicker {
+  font-size: 0.62rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--honey-deep);
+}
+.wordmark-name {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 560;
+  font-variation-settings: "SOFT" 40, "WONK" 1;
+}
+.wordmark-name em {
+  font-style: italic;
+  font-weight: 450;
+  color: var(--honey-deep);
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+}
+.nav-toggle-bars {
+  display: block;
+  width: 1.15rem;
+  height: 2px;
+  background: var(--ink);
+  position: relative;
+}
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--ink);
+}
+.nav-toggle-bars::before { top: -5px; }
+.nav-toggle-bars::after { top: 5px; }
+
+.site-nav ul {
+  display: flex;
+  gap: 0.15rem 1.15rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.site-nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 550;
+  font-size: 0.95rem;
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+}
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--honey);
+}
+
+.disclosure-banner {
+  background: var(--paper-deep);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  padding: 0.55rem 0;
+}
+.disclosure-banner .wrap { }
+
+/* ----- Hero ----- */
+.hero {
+  padding: 3.2rem 0 2.4rem;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 2.5rem;
+  align-items: end;
+}
+.kicker {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--honey-deep);
+  margin-bottom: 0.7rem;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 560;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 30, "WONK" 1;
+  margin: 0 0 0.65em;
+}
+h1 { font-size: clamp(2.15rem, 5vw, 3.55rem); }
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+h3 { font-size: 1.25rem; }
+.lede {
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  max-width: 38rem;
+  margin: 0 0 1.5rem;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+.hero-aside {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.35rem 1.35rem;
+}
+.hero-aside h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+}
+.hero-aside ol {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--ink-soft);
+}
+.hero-aside li { margin: 0.35rem 0; }
+.hero-aside .aside-note {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+}
+
+/* ----- Buttons ----- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 0.72rem 1.2rem;
+  font-weight: 650;
+  font-size: 0.95rem;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  background: transparent;
+  min-height: 44px;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.btn-primary:hover { background: var(--honey-deep); border-color: var(--honey-deep); color: #fff; }
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.btn-secondary:hover { border-color: var(--ink); background: var(--card); color: var(--ink); }
+.btn-honey {
+  background: var(--honey);
+  color: #fff;
+  border-color: var(--honey-deep);
+}
+.btn-honey:hover { background: var(--honey-deep); color: #fff; }
+.btn-ghost { padding-inline: 0.2rem; border: 0; color: var(--ink-soft); }
+.btn-small { padding: 0.45rem 0.85rem; font-size: 0.85rem; min-height: 38px; }
+.btn-block { width: 100%; }
+
+/* ----- Sections ----- */
+.section { padding: 3.25rem 0; }
+.section-alt {
+  background: var(--paper-deep);
+  border-block: 1px solid var(--line);
+}
+.section-head {
+  max-width: 40rem;
+  margin-bottom: 1.75rem;
+}
+.section-head p { color: var(--ink-soft); margin: 0; }
+
+/* ----- Calculator shells ----- */
+.calc-shell {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.calc-shell + .calc-shell { margin-top: 2rem; }
+.calc-head {
+  padding: 1.25rem 1.35rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #fffdf9, var(--card));
+}
+.calc-head h2, .calc-head h3 { margin-bottom: 0.35rem; }
+.calc-head p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+.calc-body {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 0;
+}
+.calc-form,
+.calc-results { padding: 1.25rem 1.35rem 1.5rem; }
+.calc-results {
+  background: #fbf6ee;
+  border-left: 1px solid var(--line);
+}
+.calc-form h3,
+.calc-results h3 { font-size: 1.05rem; margin-bottom: 0.85rem; }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  margin-bottom: 1.1rem;
+}
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.9rem 0.85rem;
+}
+.stat-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 0.2rem;
+}
+.stat-value {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.stat-value.warn { color: var(--terracotta); }
+.stat-value.ok { color: var(--sage); }
+.stat-hint { display: block; margin-top: 0.2rem; font-size: 0.78rem; color: var(--ink-faint); }
+
+/* ----- Forms ----- */
+.field { margin-bottom: 0.85rem; }
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+.field-row-3 {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr 0.9fr;
+  gap: 0.7rem;
+}
+label, .label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--ink-soft);
+  margin-bottom: 0.28rem;
+}
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="email"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  min-height: 44px;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--honey);
+  box-shadow: 0 0 0 3px var(--honey-soft);
+  outline: none;
+}
+.help { font-size: 0.78rem; color: var(--ink-faint); margin: 0.2rem 0 0; }
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  margin: 0.7rem 0 1rem;
+}
+.checkbox-row input { margin-top: 0.3rem; accent-color: var(--honey-deep); }
+
+/* ----- Plan cards ----- */
+.plan-list { display: grid; gap: 0.7rem; margin: 0.5rem 0 1rem; }
+.plan-card {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.9rem;
+  display: grid;
+  gap: 0.15rem;
+}
+.plan-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+.plan-store { font-weight: 700; }
+.plan-provider {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--honey-deep);
+}
+.plan-meta { font-size: 0.85rem; color: var(--ink-soft); }
+.plan-actions { display: flex; gap: 0.4rem; margin-top: 0.4rem; }
+.plan-actions button {
+  background: none;
+  border: 0;
+  color: var(--ink-faint);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 650;
+  padding: 0.2rem 0;
+  min-height: auto;
+}
+.plan-actions button:hover { color: var(--terracotta); }
+.empty-state {
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  color: var(--ink-faint);
+  font-size: 0.92rem;
+  background: #fff;
+}
+
+/* ----- Snowball ----- */
+.order-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.order-item {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.8rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.65rem;
+  align-items: center;
+}
+.order-num {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.order-item strong { display: block; line-height: 1.25; }
+.order-item span { font-size: 0.8rem; color: var(--ink-faint); }
+.overdue-flag {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  background: var(--terracotta-soft);
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+/* ----- Comparison ----- */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+}
+.compare-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+}
+.compare-card.diy {
+  background: #f3f7f3;
+  border-color: #c9d9cc;
+}
+.compare-kicker {
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--honey-deep);
+  margin-bottom: 0.3rem;
+}
+.compare-card.diy .compare-kicker { color: var(--sage); }
+.compare-price {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  margin: 0.15rem 0 0.15rem;
+  letter-spacing: -0.03em;
+}
+.compare-price span { font-size: 0.95rem; color: var(--ink-soft); font-family: var(--font-sans); font-weight: 500; }
+.compare-card p { color: var(--ink-soft); font-size: 0.92rem; margin: 0 0 0.8rem; flex: 1; }
+.compare-card ul {
+  margin: 0 0 1.1rem;
+  padding-left: 1.1rem;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+.compare-card li { margin: 0.25rem 0; }
+.price-footnote { font-size: 0.78rem; color: var(--ink-faint); margin: 0 0 1rem !important; }
+
+/* ----- CTA band ----- */
+.cta-box {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius);
+  padding: 1.8rem 1.6rem;
+  display: grid;
+  grid-template-columns: 1.4fr auto;
+  gap: 1.25rem;
+  align-items: center;
+}
+.cta-box h2, .cta-box h3 { color: #fff; margin-bottom: 0.4rem; }
+.cta-box p { margin: 0; color: #ead9c4; }
+.cta-box .btn-honey { justify-self: end; }
+.cta-hidden { display: none; }
+
+/* ----- Blog ----- */
+.article-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.article-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.2rem 1.3rem;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.article-card:hover { border-color: var(--honey); }
+.article-card h3 { font-size: 1.2rem; color: var(--ink); }
+.article-card p { color: var(--ink-soft); font-size: 0.95rem; margin: 0 0 0.9rem; flex: 1; }
+.article-card .more { font-weight: 700; font-size: 0.88rem; color: var(--honey-deep); }
+
+.article-wrap { width: min(var(--article), calc(100% - 2rem)); margin: 2.4rem auto 3.5rem; }
+.article-wrap .kicker { margin-bottom: 0.5rem; }
+.byline { color: var(--ink-faint); font-size: 0.9rem; margin: 0 0 1.6rem; }
+.article-body {
+  font-family: "Source Serif 4", var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+.article-body p { margin: 0 0 1.1rem; }
+.article-body h2 { font-size: 1.45rem; margin: 2rem 0 0.7rem; }
+.article-body h3 { font-size: 1.18rem; margin: 1.5rem 0 0.5rem; }
+.article-body ul, .article-body ol { margin: 0 0 1.15rem; padding-left: 1.25rem; }
+.article-body li { margin: 0.3rem 0; }
+.article-body blockquote {
+  margin: 1.4rem 0;
+  padding: 0.2rem 0 0.2rem 1.1rem;
+  border-left: 3px solid var(--honey);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+}
+.article-cta {
+  margin-top: 2.25rem;
+  padding: 1.2rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.article-cta h2 { font-size: 1.25rem; }
+
+/* ----- Footer ----- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--paper-deep);
+  padding: 2.2rem 0 2.6rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 1.5rem;
+}
+.site-footer a { color: var(--ink-soft); }
+.site-footer h2 {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { margin: 0.3rem 0; }
+.footer-fine {
+  margin-top: 1.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+
+/* ----- Utility ----- */
+.muted { color: var(--ink-soft); }
+.fine { font-size: 0.82rem; color: var(--ink-faint); }
+.center { text-align: center; }
+.mb-0 { margin-bottom: 0; }
+.callout {
+  background: var(--honey-soft);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin: 0.5rem 0 1rem;
+}
+.callout strong { color: var(--ink); }
+.fee-box {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.fee-box h3 { margin-bottom: 0.35rem; }
+.sos-link { font-weight: 650; }
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+table.plain {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+table.plain th, table.plain td {
+  text-align: left;
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+table.plain th { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); font-weight: 700; }
+
+.page-hero { padding: 2.4rem 0 1.4rem; }
+.breadcrumb { font-size: 0.85rem; color: var(--ink-faint); margin-bottom: 0.8rem; }
+.breadcrumb a { color: var(--ink-soft); text-decoration: none; }
+.breadcrumb a:hover { color: var(--honey-deep); }
+
+@media (max-width: 980px) {
+  .hero-grid,
+  .calc-body,
+  .compare-grid,
+  .article-grid,
+  .footer-grid,
+  .cta-box { grid-template-columns: 1fr; }
+  .calc-results { border-left: 0; border-top: 1px solid var(--line); }
+  .cta-box .btn-honey { justify-self: start; }
+}
+
+@media (max-width: 760px) {
+  .header-inner { min-height: 3.7rem; }
+  .nav-toggle { display: inline-flex; align-items: center; }
+  .site-nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 0.5rem 1rem 1rem;
+  }
+  .site-nav.is-open { display: block; }
+  .site-nav ul { flex-direction: column; align-items: flex-start; gap: 0; }
+  .site-nav a { display: block; padding: 0.7rem 0; width: 100%; }
+  .field-row,
+  .field-row-3,
+  .stat-grid { grid-template-columns: 1fr; }
+  .hero { padding-top: 2rem; }
+  .disclosure-banner { font-size: 0.78rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+
+@media print {
+  .site-header, .disclosure-banner, .site-footer, .hero-actions, .nav-toggle, .cta-box { display: none !important; }
+  body { background: #fff; }
+  .calc-shell { box-shadow: none; }
+}
+
+
+/* ghl-embed: self-contained page, no site header */
+html, body { background: #f6f0e4; }
+body { margin: 0; }
+.embed-frame { width: min(1120px, calc(100% - 1.5rem)); margin: 0 auto; padding: 1rem 0 2.5rem; }
+.embed-brand { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; margin: 0.4rem 0 1rem; flex-wrap: wrap; }
+.embed-brand p { margin: 0; color: var(--ink-soft); font-size: 0.92rem; max-width: 36rem; }
+.calc-shell + .calc-shell { margin-top: 1.25rem; }
+.embed-disclosure { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.5; background: var(--paper-deep); border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.85rem; margin-bottom: 1rem; }
+.section-embed { margin-top: 1.75rem; }
+
+  </style>
+</head>
+<body>
+  <!--
+    Stretch the Money, Honey — single-file embed for GoHighLevel.
+
+    How to use:
+    1. Paste your approved affiliate links in the SITE_CONFIG block near the
+       bottom of this file (search for YOUR-NORTHWEST).
+    2. Best method: host this file on Netlify or GitHub Pages and embed it in
+       GHL with an iframe so the builder cannot strip the code.
+    3. Alternate: paste this entire file into a GHL custom-code or website page.
+       If the code is stripped, use the iframe method instead.
+  -->
+  <div class="embed-frame">
+    <div class="embed-disclosure" data-disclosure>Disclosure: Some links on this page are affiliate links. If you click and purchase, we may earn a commission at no extra cost to you. We only recommend services we would explain to a friend, and we always include the option to file directly with your state. This site is for general information only and is not legal, tax, or financial advice.</div>
+    <div class="embed-brand">
+      <div class="wordmark">
+        <span class="wordmark-kicker">Money tools</span>
+        <span class="wordmark-name">Stretch the Money, <em>Honey</em></span>
+      </div>
+      <p>Two honest calculators for stacked BNPL bills and LLC startup costs — including the option to file with your state yourself.</p>
+    </div>
+    <section class="calc-shell" id="bnpl-calculator" data-bnpl-calculator>
+      <div class="calc-head">
+        <p class="kicker">Calculator 1</p>
+        <h2>BNPL payoff &amp; cashflow planner</h2>
+        <p>Add every active Klarna, Afterpay, Affirm, or PayPal Pay-in-4 plan. Your numbers stay in this browser only — nothing is uploaded or stored on a server.</p>
+      </div>
+      <div class="calc-body">
+        <div class="calc-form">
+          <h3>Add a plan</h3>
+          <form data-bnpl-form>
+            <div class="field">
+              <label for="bnpl-store">Store or description</label>
+              <input id="bnpl-store" name="store" type="text" required maxlength="80" placeholder="Target, Amazon, salon appointment…" autocomplete="off">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="bnpl-provider">Provider</label>
+                <select id="bnpl-provider" name="provider">
+                  <option>Klarna</option>
+                  <option>Afterpay</option>
+                  <option>Affirm</option>
+                  <option>PayPal Pay-in-4</option>
+                  <option>Zip</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bnpl-frequency">How often it bills</label>
+                <select id="bnpl-frequency" name="frequency">
+                  <option value="biweekly">Every 2 weeks</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="monthly">Monthly</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row-3">
+              <div class="field">
+                <label for="bnpl-remaining">Remaining balance</label>
+                <input id="bnpl-remaining" name="remaining" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="84.00">
+              </div>
+              <div class="field">
+                <label for="bnpl-installment">Installment amount</label>
+                <input id="bnpl-installment" name="installment" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="21.00">
+              </div>
+              <div class="field">
+                <label for="bnpl-due">Next due date</label>
+                <input id="bnpl-due" name="nextDue" type="date" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" data-bnpl-submit>Add plan</button>
+            <button type="button" class="btn btn-ghost btn-small" data-bnpl-cancel hidden>Cancel edit</button>
+          </form>
+          <div style="display:flex;gap:0.5rem;margin-top:1rem;flex-wrap:wrap">
+            <button type="button" class="btn btn-secondary btn-small" data-bnpl-sample>Load a sample</button>
+            <button type="button" class="btn btn-secondary btn-small" data-bnpl-clear>Clear all</button>
+          </div>
+          <div class="plan-list" data-bnpl-list style="margin-top:1rem"></div>
+          <div class="field">
+            <label for="bnpl-extra">Optional: extra you can put toward the smallest plan, every two weeks</label>
+            <input id="bnpl-extra" data-bnpl-extra type="number" inputmode="decimal" min="0" step="1" placeholder="0">
+            <p class="help">We will estimate a faster payoff date for the first plan in your snowball. Scheduled payments on the other plans stay the same.</p>
+          </div>
+        </div>
+        <div class="calc-results">
+          <h3>Your snapshot</h3>
+          <div data-bnpl-results></div>
+        </div>
+      </div>
+    </section>
+    <section class="calc-shell" id="llc-calculator" data-llc-calculator>
+      <div class="calc-head">
+        <p class="kicker">Calculator 2</p>
+        <h2>LLC startup cost &amp; break-even estimator</h2>
+        <p>Pick a state to see the typical official filing fee, a year-one comparison of DIY vs. well-known formation services, and how many sales it would take to cover the cheapest path.</p>
+      </div>
+      <div class="calc-body">
+        <div class="calc-form">
+          <h3>Your situation</h3>
+          <div class="field">
+            <label for="llc-state">State of formation</label>
+            <select id="llc-state" data-llc-state required></select>
+            <p class="help">Arkansas is pinned at the top because a lot of our readers start here. All 50 states and D.C. are in the list. Fees last reviewed November 2026.</p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="llc-revenue">Expected monthly side-hustle revenue</label>
+              <input id="llc-revenue" data-llc-revenue type="number" inputmode="decimal" min="0" step="1" placeholder="800">
+            </div>
+            <div class="field">
+              <label for="llc-sale">Optional: average sale amount</label>
+              <input id="llc-sale" data-llc-sale type="number" inputmode="decimal" min="0" step="1" placeholder="40">
+            </div>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" data-llc-include-ra checked>
+            <span>Include a typical registered agent in the service totals. (DIY still assumes you can be your own agent if your state allows it.)</span>
+          </label>
+          <p class="fine">This is an estimator, not a filing service and not legal advice. Confirm current fees on your Secretary of State’s official website before you pay anything.</p>
+        </div>
+        <div class="calc-results">
+          <h3>Your estimate</h3>
+          <div data-llc-results></div>
+        </div>
+      </div>
+    </section>
+    <section class="section-embed" id="compare">
+      <div class="section-head">
+        <p class="kicker">Comparison</p>
+        <h2>Best ways to form your LLC &amp; stretch your money</h2>
+        <p>Every service below charges its package price plus your official state filing fee. The cards update when you change the state in the calculator. Prices were typical advertised rates in late 2026.</p>
+      </div>
+      <div class="compare-grid" data-compare-cards></div>
+    </section>
+    <div style="margin-top:1.75rem">
+      <aside class="cta-box" data-requires-link="newsletter">
+        <div>
+          <p class="kicker" style="color:#e8c888">From Stretch the Money, Honey</p>
+          <h2>Want more ways to stretch a dollar?</h2>
+          <p>Get practical money and side-hustle notes. Free to join, easy to leave.</p>
+        </div>
+        <a class="btn btn-honey" data-config-link="newsletter" href="https://YOUR-BEACONS-OR-GHL-LINK">Get the money tips</a>
+      </aside>
+    </div>
+    <p class="fine" style="margin-top:1.25rem">&copy; <span data-year>2026</span> Stretch the Money, Honey. State LLC fees last reviewed November 2026. Always confirm current fees with your Secretary of State. This page is general information only, not legal, tax, or financial advice.</p>
+  </div>
+  <script>
+/* ===== PASTE YOUR LINKS IN SITE_CONFIG BELOW ===== */
+/**
+ * Stretch the Money, Honey — site configuration
+ * ------------------------------------------------
+ * Drop your approved links in LINKS below. You do not need to edit any HTML.
+ * If an affiliate link is still a YOUR-... placeholder, the site will automatically
+ * send visitors to that company's official page instead (so nothing breaks
+ * while your affiliate applications are pending).
+ */
+window.SITE_CONFIG = {
+  brand: {
+    name: "Stretch the Money, Honey",
+    shortName: "Stretch the Money",
+    tagline: "Free tools to untangle payments and start a side hustle on purpose.",
+  },
+
+  /* Public URL of this site once it is live (used in the sitemap hint). */
+  siteUrl: "https://donneshia42.github.io/stretch-money-tools",
+
+  links: {
+    /* Affiliate links — replace these after you are approved */
+    northwest: "https://YOUR-NORTHWEST-AFFILIATE-LINK",
+    zenbusiness: "https://YOUR-ZENBUSINESS-AFFILIATE-LINK",
+    legalzoom: "https://YOUR-LEGALZOOM-AFFILIATE-LINK",
+
+    /* Official pages used until affiliate links are pasted in */
+    northwestFallback: "https://www.northwestregisteredagent.com/llc",
+    zenbusinessFallback: "https://www.zenbusiness.com/llc/",
+    legalzoomFallback: "https://www.legalzoom.com/business/business-formation/llc-overview.html",
+
+    /* Your Beacons shop, Skool, or GoHighLevel newsletter / freebie page */
+    newsletter: "https://YOUR-BEACONS-OR-GHL-LINK",
+    newsletterFallback: "",
+
+    /* Optional: IRS EIN (always free) and a contact email */
+    irsEin: "https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online",
+    email: "",
+  },
+
+  /**
+   * Formation-service prices used in the comparison cards and LLC calculator.
+   * These are typical advertised prices as of late 2026, always PLUS the state
+   * filing fee. Update them here if a promotion changes — no HTML edits needed.
+   */
+  services: {
+    northwest: {
+      id: "northwest",
+      name: "Northwest Registered Agent",
+      packageName: "Northwest LLC",
+      packagePrice: 39,
+      raYear1: 0,
+      raYear1Label: "Included",
+      raRenewal: 125,
+      notes: "Year one of registered agent service is included. Privacy-forward: they can use their address on public filings.",
+    },
+    zenbusiness: {
+      id: "zenbusiness",
+      name: "ZenBusiness",
+      packageName: "Starter",
+      packagePrice: 0,
+      raYear1: 199,
+      raYear1Label: "$199/yr add-on",
+      raRenewal: 199,
+      notes: "Starter formation is $0 plus state fees. Registered agent is not included (sometimes a first-year $99 offer appears). Pro is $199 and Premium is $299, and both renew yearly. Watch for pre-checked add-ons at checkout.",
+    },
+    legalzoom: {
+      id: "legalzoom",
+      name: "LegalZoom",
+      packageName: "Basic",
+      packagePrice: 0,
+      raYear1: 249,
+      raYear1Label: "$249/yr add-on",
+      raRenewal: 249,
+      notes: "Basic formation is $0 plus state fees. Registered agent is not included. Higher packages may start a monthly attorney or advisor plan after 30 days — read the checkout fine print.",
+    },
+  },
+
+  disclosure:
+    "Disclosure: Some links on this page are affiliate links. If you click and purchase, we may earn a commission at no extra cost to you. We only recommend services we would explain to a friend, and we always include the option to file directly with your state. This site is for general information only and is not legal, tax, or financial advice.",
+};
+
+
+(function () {
+  "use strict";
+
+  var PLACEHOLDER = /YOUR-[A-Z0-9-]+/i;
+
+  function isPlaceholder(url) {
+    return !url || PLACEHOLDER.test(url);
+  }
+
+  function resolveLink(key) {
+    var cfg = window.SITE_CONFIG || { links: {} };
+    var links = cfg.links || {};
+    var primary = links[key];
+    if (primary && !isPlaceholder(primary)) return primary;
+    var fallback = links[key + "Fallback"];
+    if (fallback && !isPlaceholder(fallback)) return fallback;
+    return primary || "#";
+  }
+
+  function wireLinks(root) {
+    var scope = root || document;
+    scope.querySelectorAll("[data-affiliate], [data-config-link]").forEach(function (el) {
+      var key = el.getAttribute("data-affiliate") || el.getAttribute("data-config-link");
+      if (!key) return;
+      var href = resolveLink(key);
+      if (href && href !== "#") {
+        el.setAttribute("href", href);
+        if (/^https?:/i.test(href)) {
+          el.setAttribute("target", "_blank");
+          el.setAttribute("rel", "nofollow sponsored noopener noreferrer");
+        }
+      }
+      if (key === "newsletter" && isPlaceholder(href)) {
+        var box = el.closest("[data-requires-link='newsletter']");
+        if (box) box.classList.add("cta-hidden");
+      }
+    });
+  }
+
+  function fillDisclosure() {
+    var text = (window.SITE_CONFIG && window.SITE_CONFIG.disclosure) || "";
+    document.querySelectorAll("[data-disclosure]").forEach(function (el) {
+      el.textContent = text;
+    });
+  }
+
+  function fillYear() {
+    var y = String(new Date().getFullYear());
+    document.querySelectorAll("[data-year]").forEach(function (el) {
+      el.textContent = y;
+    });
+  }
+
+  function setupNav() {
+    var toggle = document.querySelector(".nav-toggle");
+    var nav = document.querySelector(".site-nav");
+    if (!toggle || !nav) return;
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        nav.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  function money(n) {
+    if (!isFinite(n)) return "—";
+    return n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+  }
+
+  function parseMoney(v) {
+    if (typeof v === "number") return v;
+    var n = parseFloat(String(v).replace(/[^0-9.-]/g, ""));
+    return isFinite(n) ? n : 0;
+  }
+
+  window.SMT = {
+    resolveLink: resolveLink,
+    wireLinks: wireLinks,
+    money: money,
+    parseMoney: parseMoney,
+    isPlaceholder: isPlaceholder,
+  };
+
+  function boot() {
+    fillDisclosure();
+    fillYear();
+    wireLinks(document);
+    setupNav();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
+
+/**
+ * Domestic LLC formation fees for all 50 U.S. states + the District of Columbia.
+ *
+ * How this was compiled (November 2026):
+ * - Arkansas $45 online / $50 paper was confirmed on the official
+ *   Arkansas Secretary of State LLC forms/fees page.
+ * - Formation fees for 47 of 51 jurisdictions were cross-checked against a
+ *   15 November 2026 compilation that cites each state's official filing office.
+ * - Alaska ($250), Nevada ($425 all-in), New Mexico ($50), and South Carolina
+ *   ($110) were filled from official forms, statutes, and Secretary of State fee
+ *   language. Nevada's total includes the required Initial List and State
+ *   Business License that must be paid with the articles.
+ * - Online vs. paper splits and recurring report / franchise-tax figures draw
+ *   on official fee schedules and a 30 October 2026 50-state compilation.
+ *
+ * Fees change (often on July 1 or October 1). The official Secretary of State
+ * (or equivalent) page is always the authority. This is not legal or tax advice.
+ * lastReviewed: "November 2026"
+ */
+window.LLC_FEES = {
+  lastReviewed: "November 2026",
+  disclaimer: "State fees change. Confirm the current filing fee and any annual report, franchise tax, publication, or license requirements on your Secretary of State's official website before you file. This estimator is for general information only and is not legal, tax, or financial advice.",
+  states: [
+    {
+      code: "AL",
+      name: "Alabama",
+      onlineFee: 200,
+      paperFee: 200,
+      feeLabel: "$200",
+      annualCost: 0,
+      annualCadence: "none",
+      annualNote: "No SOS annual report. Alabama may still require a Business Privilege Tax return with the Department of Revenue (often due April 15); confirm current rules, as the minimum tax has changed in recent years.",
+      notes: "An optional name reservation is $25 paper / $28 online and is separate from the $200 Certificate of Formation fee.",
+      sosName: "Alabama Secretary of State",
+      sosUrl: "https://www.sos.alabama.gov/business-entities"
+    },
+    {
+      code: "AK",
+      name: "Alaska",
+      onlineFee: 250,
+      paperFee: 250,
+      feeLabel: "$250",
+      annualCost: 50,
+      annualCadence: "biennial",
+      annualNote: "Biennial report is $100 (due before January 2 of every other year, matching the odd/even year you formed). Alaska also requires a state business license ($50 per year, or $100 for two years).",
+      notes: "A separate Alaska business license is required to do business in the state.",
+      sosName: "Alaska Division of Corporations, Business and Professional Licensing",
+      sosUrl: "https://www.commerce.alaska.gov/web/cbpl/Corporations.aspx"
+    },
+    {
+      code: "AZ",
+      name: "Arizona",
+      onlineFee: 50,
+      paperFee: 50,
+      feeLabel: "$50 ($85 expedited)",
+      annualCost: 0,
+      annualCadence: "none",
+      annualNote: "No Corporation Commission annual report for a standard Arizona LLC. Keep your statutory agent current.",
+      notes: "Expedited service is $85 total.",
+      sosName: "Arizona Corporation Commission",
+      sosUrl: "https://azcc.gov/corporations"
+    },
+    {
+      code: "AR",
+      name: "Arkansas",
+      onlineFee: 45,
+      paperFee: 50,
+      feeLabel: "$45 online / $50 paper",
+      annualCost: 150,
+      annualCadence: "annual",
+      annualNote: "Annual Franchise Tax Report: $150, due May 1 each year (plus $5 if you file the report online). This is the fee many new Arkansas LLC owners miss.",
+      notes: "Certificate of Organization (Form LL-01). Confirmed on the Arkansas Secretary of State forms/fees page.",
+      sosName: "Arkansas Secretary of State",
+      sosUrl: "https://www.sos.arkansas.gov/business-commercial-services-bcs/forms-fees/llc"
+    },
+    {
+      code: "CA",
+      name: "California",
+      onlineFee: 70,
+      paperFee: 85,
+      feeLabel: "$70 (in-person paper adds $15)",
+      annualCost: 800,
+      annualCadence: "annual",
+      annualNote: "California charges an $800 annual LLC tax (FTB Form 3522), generally due April 15, even in a low-revenue year. A Statement of Information is also $20 every two years. If California gross receipts are $250,000 or more, an additional LLC fee may apply.",
+      notes: "The $70 Articles of Organization fee is only the start. Budget for the $800 annual LLC tax before you file in California.",
+      sosName: "California Secretary of State",
+      sosUrl: "https://bizfileonline.sos.ca.gov/"
+    },
+    {
+      code: "CO",
+      name: "Colorado",
+      onlineFee: 50,
+      paperFee: 50,
+      feeLabel: "$50 online",
+      annualCost: 25,
+      annualCadence: "annual",
+      annualNote: "Periodic report is $25 each year, due by the last day of your anniversary month ($50 if late).",
+      notes: "",
+      sosName: "Colorado Secretary of State",
+      sosUrl: "https://www.coloradosos.gov/"
+    },
+    {
+      code: "CT",
+      name: "Connecticut",
+      onlineFee: 120,
+      paperFee: 120,
+      feeLabel: "$120",
+      annualCost: 80,
+      annualCadence: "annual",
+      annualNote: "Annual report is $80, due March 31 each year. The formation fee includes appointment of a statutory agent.",
+      notes: "",
+      sosName: "Connecticut Secretary of the State",
+      sosUrl: "https://business.ct.gov/"
+    },
+    {
+      code: "DE",
+      name: "Delaware",
+      onlineFee: 110,
+      paperFee: 110,
+      feeLabel: "$110",
+      annualCost: 400,
+      annualCadence: "annual",
+      annualNote: "Delaware charges a $400 annual LLC tax, due June 1. There is no annual report filing, but the tax is required. Late tax adds a $200 penalty plus interest.",
+      notes: "Delaware is popular for some startups, but if you live and work in another state you will usually still need to register (and pay) in your home state too.",
+      sosName: "Delaware Division of Corporations",
+      sosUrl: "https://corp.delaware.gov/"
+    },
+    {
+      code: "DC",
+      name: "District of Columbia",
+      onlineFee: 99,
+      paperFee: 99,
+      feeLabel: "$99",
+      annualCost: 150,
+      annualCadence: "biennial",
+      annualNote: "Biennial report (BRA-25) is $300, due April 1 every two years ($100 late fee). That is $150 if you average it per year.",
+      notes: "DC is included here as a bonus jurisdiction (in addition to the 50 states).",
+      sosName: "DC Department of Licensing and Consumer Protection",
+      sosUrl: "https://dlcp.dc.gov/"
+    },
+    {
+      code: "FL",
+      name: "Florida",
+      onlineFee: 125,
+      paperFee: 125,
+      feeLabel: "$125 total",
+      annualCost: 138.75,
+      annualCadence: "annual",
+      annualNote: "Sunbiz annual report is $138.75. Filing after May 1 jumps to $538.75, so the deadline matters.",
+      notes: "Florida advertises a total new-LLC fee of $125 (this is the figure to budget for a standard online formation).",
+      sosName: "Florida Division of Corporations (Sunbiz)",
+      sosUrl: "https://dos.fl.gov/sunbiz/"
+    },
+    {
+      code: "GA",
+      name: "Georgia",
+      onlineFee: 100,
+      paperFee: 110,
+      feeLabel: "$100 online / $110 by mail",
+      annualCost: 60,
+      annualCadence: "annual",
+      annualNote: "Annual registration is $60 ($25 late fee).",
+      notes: "",
+      sosName: "Georgia Secretary of State",
+      sosUrl: "https://ecorp.sos.ga.gov/"
+    },
+    {
+      code: "HI",
+      name: "Hawaii",
+      onlineFee: 50,
+      paperFee: 50,
+      feeLabel: "$50 (expedited review +$25)",
+      annualCost: 12.5,
+      annualCadence: "annual",
+      annualNote: "Annual report is $12.50 online or $15 on paper.",
+      notes: "",
+      sosName: "Hawaii Department of Commerce and Consumer Affairs",
+      sosUrl: "https://cca.hawaii.gov/breg/"
+    },
+    {
+      code: "ID",
+      name: "Idaho",
+      onlineFee: 100,
+      paperFee: 120,
+      feeLabel: "$100 online / $120 paper",
+      annualCost: 0,
+      annualCadence: "annual",
+      annualNote: "An annual report is required, but the report fee is $0.",
+      notes: "Paper filings add a $20 manual processing fee on top of the $100 base fee.",
+      sosName: "Idaho Secretary of State",
+      sosUrl: "https://sos.idaho.gov/business/"
+    },
+    {
+      code: "IL",
+      name: "Illinois",
+      onlineFee: 150,
+      paperFee: 150,
+      feeLabel: "$150 online ($250 for 24-hour service)",
+      annualCost: 75,
+      annualCadence: "annual",
+      annualNote: "Annual report (Form LLC-50.1) is $75.",
+      notes: "",
+      sosName: "Illinois Secretary of State",
+      sosUrl: "https://www.ilsos.gov/departments/business_services/home.html"
+    },
+    {
+      code: "IN",
+      name: "Indiana",
+      onlineFee: 95,
+      paperFee: 100,
+      feeLabel: "$95 online / $100 paper",
+      annualCost: 15.5,
+      annualCadence: "biennial",
+      annualNote: "Business Entity Report is $31 online or $50 on paper, due every two years (about $15.50 per year if you file online).",
+      notes: "",
+      sosName: "Indiana Secretary of State (INBiz)",
+      sosUrl: "https://inbiz.in.gov/"
+    },
+    {
+      code: "IA",
+      name: "Iowa",
+      onlineFee: 50,
+      paperFee: 50,
+      feeLabel: "$50",
+      annualCost: 15,
+      annualCadence: "biennial",
+      annualNote: "Biennial report is $30 online or $45 on paper (about $15 per year if you file online).",
+      notes: "",
+      sosName: "Iowa Secretary of State",
+      sosUrl: "https://sos.iowa.gov/"
+    },
+    {
+      code: "KS",
+      name: "Kansas",
+      onlineFee: 85,
+      paperFee: 90,
+      feeLabel: "$85 online / $90 paper",
+      annualCost: 45,
+      annualCadence: "biennial",
+      annualNote: "Information report is $90 online or $110 on paper, every two years (same odd/even year as formation). About $45 per year if you file online.",
+      notes: "",
+      sosName: "Kansas Secretary of State",
+      sosUrl: "https://www.sos.ks.gov/businesses/businesses.html"
+    },
+    {
+      code: "KY",
+      name: "Kentucky",
+      onlineFee: 40,
+      paperFee: 40,
+      feeLabel: "$40",
+      annualCost: 15,
+      annualCadence: "annual",
+      annualNote: "Annual report is $15.",
+      notes: "Kentucky is one of the lowest state filing fees in the country.",
+      sosName: "Kentucky Secretary of State",
+      sosUrl: "https://www.sos.ky.gov/"
+    },
+    {
+      code: "LA",
+      name: "Louisiana",
+      onlineFee: 125,
+      paperFee: 125,
+      feeLabel: "$125",
+      annualCost: 35,
+      annualCadence: "annual",
+      annualNote: "Annual report is $35.",
+      notes: "",
+      sosName: "Louisiana Secretary of State",
+      sosUrl: "https://www.sos.la.gov/"
+    },
+    {
+      code: "ME",
+      name: "Maine",
+      onlineFee: 175,
+      paperFee: 175,
+      feeLabel: "$175",
+      annualCost: 85,
+      annualCadence: "annual",
+      annualNote: "Annual report is $85 ($50 late fee). Form MLLC-6.",
+      notes: "",
+      sosName: "Maine Bureau of Corporations",
+      sosUrl: "https://www.maine.gov/sos/cec/corp/"
+    },
+    {
+      code: "MD",
+      name: "Maryland",
+      onlineFee: 100,
+      paperFee: 100,
+      feeLabel: "$100",
+      annualCost: 300,
+      annualCadence: "annual",
+      annualNote: "Maryland's Form 1 Annual Report is $300 — a much bigger ongoing cost than the $100 formation fee. Budget for this before you file.",
+      notes: "",
+      sosName: "Maryland Department of Assessments and Taxation",
+      sosUrl: "https://dat.maryland.gov/businesses/Pages/default.aspx"
+    },
+    {
+      code: "MA",
+      name: "Massachusetts",
+      onlineFee: 520,
+      paperFee: 500,
+      feeLabel: "$500 ($520 with the $20 online surcharge)",
+      annualCost: 500,
+      annualCadence: "annual",
+      annualNote: "The annual report is $500 — the same high price as formation. Massachusetts is one of the most expensive states to form and maintain an LLC.",
+      notes: "The official fee schedule lists a $500 LLC Certificate of Registration, plus a $20 surcharge on electronic payments.",
+      sosName: "Massachusetts Secretary of the Commonwealth",
+      sosUrl: "https://www.sec.state.ma.us/cor/"
+    },
+    {
+      code: "MI",
+      name: "Michigan",
+      onlineFee: 50,
+      paperFee: 50,
+      feeLabel: "$50",
+      annualCost: 25,
+      annualCadence: "annual",
+      annualNote: "Annual statement is $25.",
+      notes: "",
+      sosName: "Michigan LARA, Corporations Division",
+      sosUrl: "https://www.michigan.gov/lara/business-services"
+    },
+    {
+      code: "MN",
+      name: "Minnesota",
+      onlineFee: 155,
+      paperFee: 135,
+      feeLabel: "$155 online or in person / $135 by mail",
+      annualCost: 0,
+      annualCadence: "annual",
+      annualNote: "An annual renewal is required, but the renewal fee is $0.",
+      notes: "Online and in-person filings are charged as expedited service at $155. Mail is $135.",
+      sosName: "Minnesota Secretary of State",
+      sosUrl: "https://www.sos.state.mn.us/"
+    },
+    {
+      code: "MS",
+      name: "Mississippi",
+      onlineFee: 50,
+      paperFee: 50,
+      feeLabel: "$50",
+      annualCost: 0,
+      annualCadence: "annual",
+      annualNote: "An annual report is required, but the report fee is $0.",
+      notes: "",
+      sosName: "Mississippi Secretary of State",
+      sosUrl: "https://www.sos.ms.gov/"
+    },
+    {
+      code: "MO",
+      name: "Missouri",
+      onlineFee: 50,
+      paperFee: 105,
+      feeLabel: "$50 online / $105 paper",
+      annualCost: 0,
+      annualCadence: "none",
+      annualNote: "No Secretary of State annual report for a standard Missouri LLC. Keep your registered agent current.",
+      notes: "File online if you can — paper costs more than twice as much.",
+      sosName: "Missouri Secretary of State",
+      sosUrl: "https://www.sos.mo.gov/business"
+    },
+    {
+      code: "MT",
+      name: "Montana",
+      onlineFee: 35,
+      paperFee: 35,
+      feeLabel: "$35",
+      annualCost: 0,
+      annualCadence: "annual",
+      annualNote: "Annual report is $0 if filed January 1–April 15, and $35 after that. Final deadline for domestic LLCs is December 1.",
+      notes: "Montana currently has the lowest standard LLC formation fee. Series LLCs pay extra ($50 per series member).",
+      sosName: "Montana Secretary of State",
+      sosUrl: "https://sosmt.gov/business/"
+    },
+    {
+      code: "NE",
+      name: "Nebraska",
+      onlineFee: 100,
+      paperFee: 110,
+      feeLabel: "$100 online / $110 in office",
+      annualCost: 12.5,
+      annualCadence: "biennial",
+      annualNote: "Biennial report is $25 online or $30 on paper. Nebraska also has a newspaper publication requirement for new LLCs — budget extra for that, as it is not included in the state filing fee.",
+      notes: "Publication in a newspaper is required in Nebraska. Get a quote from a local paper before you file, because that cost is on top of the $100 fee.",
+      sosName: "Nebraska Secretary of State",
+      sosUrl: "https://sos.nebraska.gov/"
+    },
+    {
+      code: "NV",
+      name: "Nevada",
+      onlineFee: 425,
+      paperFee: 425,
+      feeLabel: "$425 required at formation ($75 articles + $150 initial list + $200 state business license)",
+      annualCost: 350,
+      annualCadence: "annual",
+      annualNote: "Each year you must file a $150 Annual List and renew the $200 State Business License, due by the last day of your formation-anniversary month — $350 a year.",
+      notes: "Nevada's $75 Articles of Organization fee is only one piece. The Initial List ($150) and State Business License ($200) must be paid with the articles, so plan on $425 to actually form the LLC.",
+      sosName: "Nevada Secretary of State",
+      sosUrl: "https://www.nvsos.gov/"
+    },
+    {
+      code: "NH",
+      name: "New Hampshire",
+      onlineFee: 102,
+      paperFee: 100,
+      feeLabel: "$100 paper / $102 online (includes $2 electronic handling)",
+      annualCost: 102,
+      annualCadence: "annual",
+      annualNote: "Annual report is $102 online or $100 on paper, due April 1 each year.",
+      notes: "",
+      sosName: "New Hampshire Secretary of State, Corporation Division",
+      sosUrl: "https://www.sos.nh.gov/corporation-division"
+    },
+    {
+      code: "NJ",
+      name: "New Jersey",
+      onlineFee: 100,
+      paperFee: 100,
+      feeLabel: "$100",
+      annualCost: 75,
+      annualCadence: "annual",
+      annualNote: "Annual report is $75.",
+      notes: "",
+      sosName: "New Jersey Division of Revenue and Enterprise Services",
+      sosUrl: "https://www.nj.gov/treasury/revenue/"
+    },
+    {
+      code: "NM",
+      name: "New Mexico",
+      onlineFee: 50,
+      paperFee: 50,
+      feeLabel: "$50",
+      annualCost: 0,
+      annualCadence: "none",
+      annualNote: "No Secretary of State annual report and no annual report fee for a standard New Mexico LLC.",
+      notes: "New Mexico is one of the simpler, lower-cost states to maintain an LLC after you file.",
+      sosName: "New Mexico Secretary of State",
+      sosUrl: "https://www.sos.nm.gov/"
+    },
+    {
+      code: "NY",
+      name: "New York",
+      onlineFee: 200,
+      paperFee: 200,
+      feeLabel: "$200, plus a required newspaper publication",
+      annualCost: 4.5,
+      annualCadence: "biennial",
+      annualNote: "Biennial statement is only $9. The expensive part is up front: New York requires you to publish a formation notice in two newspapers for six weeks, then file a $50 Certificate of Publication. Publication itself can range from a couple hundred dollars in some upstate counties to well over $1,000 in New York City. Get a quote before you file.",
+      notes: "Do not budget only $200 for a New York LLC. The publication requirement is mandatory and is often the largest formation cost.",
+      sosName: "New York Department of State",
+      sosUrl: "https://dos.ny.gov/limited-liability-companies-llc"
+    },
+    {
+      code: "NC",
+      name: "North Carolina",
+      onlineFee: 125,
+      paperFee: 125,
+      feeLabel: "$125",
+      annualCost: 200,
+      annualCadence: "annual",
+      annualNote: "Annual report is $200 (about $203 if you file online). That yearly cost is higher than the formation fee, so budget for it.",
+      notes: "",
+      sosName: "North Carolina Secretary of State",
+      sosUrl: "https://www.sosnc.gov/"
+    },
+    {
+      code: "ND",
+      name: "North Dakota",
+      onlineFee: 135,
+      paperFee: 135,
+      feeLabel: "$135",
+      annualCost: 50,
+      annualCadence: "annual",
+      annualNote: "Annual report is $50.",
+      notes: "",
+      sosName: "North Dakota Secretary of State",
+      sosUrl: "https://www.sos.nd.gov/business/business-services"
+    },
+    {
+      code: "OH",
+      name: "Ohio",
+      onlineFee: 99,
+      paperFee: 99,
+      feeLabel: "$99",
+      annualCost: 0,
+      annualCadence: "none",
+      annualNote: "No Secretary of State annual report for a standard Ohio LLC.",
+      notes: "Domestic LLC Form 610.",
+      sosName: "Ohio Secretary of State",
+      sosUrl: "https://www.ohiosos.gov/"
+    },
+    {
+      code: "OK",
+      name: "Oklahoma",
+      onlineFee: 100,
+      paperFee: 100,
+      feeLabel: "$100",
+      annualCost: 25,
+      annualCadence: "annual",
+      annualNote: "Annual certificate is $25.",
+      notes: "",
+      sosName: "Oklahoma Secretary of State",
+      sosUrl: "https://www.sos.ok.gov/"
+    },
+    {
+      code: "OR",
+      name: "Oregon",
+      onlineFee: 100,
+      paperFee: 100,
+      feeLabel: "$100",
+      annualCost: 100,
+      annualCadence: "annual",
+      annualNote: "Annual report / renewal is $100.",
+      notes: "",
+      sosName: "Oregon Secretary of State",
+      sosUrl: "https://sos.oregon.gov/business"
+    },
+    {
+      code: "PA",
+      name: "Pennsylvania",
+      onlineFee: 125,
+      paperFee: 125,
+      feeLabel: "$125",
+      annualCost: 7,
+      annualCadence: "annual",
+      annualNote: "Annual report is $7.",
+      notes: "",
+      sosName: "Pennsylvania Department of State",
+      sosUrl: "https://www.pa.gov/agencies/dos/programs/business.html"
+    },
+    {
+      code: "RI",
+      name: "Rhode Island",
+      onlineFee: 150,
+      paperFee: 150,
+      feeLabel: "$150",
+      annualCost: 50,
+      annualCadence: "annual",
+      annualNote: "Annual report is $50 (plus about $2.50 if filed online), due May 1.",
+      notes: "",
+      sosName: "Rhode Island Secretary of State",
+      sosUrl: "https://www.sos.ri.gov/"
+    },
+    {
+      code: "SC",
+      name: "South Carolina",
+      onlineFee: 110,
+      paperFee: 110,
+      feeLabel: "$110",
+      annualCost: 0,
+      annualCadence: "none",
+      annualNote: "No Secretary of State annual report for a standard South Carolina LLC taxed as a partnership. (Rules can differ if the LLC is taxed as a corporation.)",
+      notes: "The $110 fee is set by statute (S.C. Code § 33-44-1204).",
+      sosName: "South Carolina Secretary of State",
+      sosUrl: "https://sos.sc.gov/"
+    },
+    {
+      code: "SD",
+      name: "South Dakota",
+      onlineFee: 150,
+      paperFee: 165,
+      feeLabel: "$150 online / $165 paper",
+      annualCost: 55,
+      annualCadence: "annual",
+      annualNote: "Annual report is $55 online or $70 on paper.",
+      notes: "",
+      sosName: "South Dakota Secretary of State",
+      sosUrl: "https://sdsos.gov/"
+    },
+    {
+      code: "TN",
+      name: "Tennessee",
+      onlineFee: 300,
+      paperFee: 300,
+      feeLabel: "$300 minimum ($50 per member, $300 min / $3,000 max)",
+      annualCost: 300,
+      annualCadence: "annual",
+      annualNote: "Tennessee's annual report is typically calculated the same way as formation: $50 per member, with a $300 minimum and a $3,000 maximum. Confirm the current figure on the Tennessee SOS site when you file.",
+      notes: "A single-member or small LLC usually pays the $300 minimum to form. The fee rises with more members.",
+      sosName: "Tennessee Secretary of State",
+      sosUrl: "https://sos.tn.gov/business-services"
+    },
+    {
+      code: "TX",
+      name: "Texas",
+      onlineFee: 300,
+      paperFee: 300,
+      feeLabel: "$300",
+      annualCost: 0,
+      annualCadence: "annual",
+      annualNote: "No SOS annual report fee. Texas does require a Franchise Tax / Public Information Report. Franchise tax may be $0 if total revenue is at or under the current no-tax threshold (about $2.65 million in recent years — confirm the current threshold with the Texas Comptroller), but the information report is still required.",
+      notes: "Certificate of Formation (Form 205) is $300.",
+      sosName: "Texas Secretary of State",
+      sosUrl: "https://www.sos.texas.gov/corp/index.shtml"
+    },
+    {
+      code: "UT",
+      name: "Utah",
+      onlineFee: 59,
+      paperFee: 59,
+      feeLabel: "$59",
+      annualCost: 18,
+      annualCadence: "annual",
+      annualNote: "Annual renewal is $18.",
+      notes: "",
+      sosName: "Utah Division of Corporations and Commercial Code",
+      sosUrl: "https://corporations.utah.gov/"
+    },
+    {
+      code: "VT",
+      name: "Vermont",
+      onlineFee: 155,
+      paperFee: 155,
+      feeLabel: "$155",
+      annualCost: 45,
+      annualCadence: "annual",
+      annualNote: "Annual report is $45, due March 31 for calendar-year LLCs.",
+      notes: "",
+      sosName: "Vermont Secretary of State",
+      sosUrl: "https://sos.vermont.gov/corporations/"
+    },
+    {
+      code: "VA",
+      name: "Virginia",
+      onlineFee: 100,
+      paperFee: 100,
+      feeLabel: "$100",
+      annualCost: 50,
+      annualCadence: "annual",
+      annualNote: "Annual registration fee is $50, due by the last day of your anniversary month ($25 late fee).",
+      notes: "",
+      sosName: "Virginia State Corporation Commission",
+      sosUrl: "https://www.scc.virginia.gov/"
+    },
+    {
+      code: "WA",
+      name: "Washington",
+      onlineFee: 200,
+      paperFee: 180,
+      feeLabel: "$180 filing + $20 online processing ($200 online)",
+      annualCost: 70,
+      annualCadence: "annual",
+      annualNote: "Annual report is $70, due by the last day of your formation month ($25 delinquency fee after the deadline; some listings show $95 if late).",
+      notes: "If you file online, budget $200 — the $20 processing fee is added to the $180 filing fee.",
+      sosName: "Washington Secretary of State",
+      sosUrl: "https://www.sos.wa.gov/corporations-charities"
+    },
+    {
+      code: "WV",
+      name: "West Virginia",
+      onlineFee: 101,
+      paperFee: 100,
+      feeLabel: "$100 (plus $1 if you file online)",
+      annualCost: 25,
+      annualCadence: "annual",
+      annualNote: "Annual report is $25, due June 30 ($75 after June 30).",
+      notes: "",
+      sosName: "West Virginia Secretary of State",
+      sosUrl: "https://sos.wv.gov/business/Pages/default.aspx"
+    },
+    {
+      code: "WI",
+      name: "Wisconsin",
+      onlineFee: 130,
+      paperFee: 170,
+      feeLabel: "$130 online / $170 paper",
+      annualCost: 25,
+      annualCadence: "annual",
+      annualNote: "Annual report is $25 online or $40 on paper, due by the end of the calendar quarter of your anniversary.",
+      notes: "",
+      sosName: "Wisconsin Department of Financial Institutions",
+      sosUrl: "https://dfi.wi.gov/"
+    },
+    {
+      code: "WY",
+      name: "Wyoming",
+      onlineFee: 100,
+      paperFee: 100,
+      feeLabel: "$100",
+      annualCost: 60,
+      annualCadence: "annual",
+      annualNote: "Annual report plus license tax is a $60 minimum, due by the first day of your anniversary month. The license tax can be higher if the LLC has more assets in the state.",
+      notes: "",
+      sosName: "Wyoming Secretary of State",
+      sosUrl: "https://sos.wyo.gov/Business/Default.aspx"
+    }
+  ]
+};
+
+window.LLC_FEES.byCode = function (code) {
+  return window.LLC_FEES.states.find(function (s) { return s.code === code; }) || null;
+};
+
+
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "smt-bnpl-plans-v1";
+  var FREQ = {
+    weekly: { label: "Weekly", days: 7, perYear: 52 },
+    biweekly: { label: "Every 2 weeks", days: 14, perYear: 26 },
+    monthly: { label: "Monthly", days: 30.4375, perYear: 12 },
+  };
+
+  function uid() {
+    return "p" + Math.random().toString(36).slice(2, 9);
+  }
+
+  function startOfDay(d) {
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    return x;
+  }
+
+  function parseDate(value) {
+    if (!value) return null;
+    var parts = String(value).split("-");
+    if (parts.length !== 3) return null;
+    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    return isNaN(d.getTime()) ? null : startOfDay(d);
+  }
+
+  function addDays(d, n) {
+    var x = new Date(d.getTime());
+    x.setDate(x.getDate() + n);
+    return startOfDay(x);
+  }
+
+  function nextDate(current, freq) {
+    if (freq === "monthly") {
+      var x = new Date(current.getFullYear(), current.getMonth() + 1, current.getDate());
+      // Handle month overflow (e.g. Jan 31 -> Feb 28)
+      if (x.getDate() !== current.getDate()) {
+        x = new Date(current.getFullYear(), current.getMonth() + 2, 0);
+      }
+      return startOfDay(x);
+    }
+    return addDays(current, FREQ[freq] ? FREQ[freq].days : 14);
+  }
+
+  function fmtDate(d) {
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
+
+  function loadPlans() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function savePlans(plans) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(plans));
+    } catch (e) { /* ignore quota / private mode */ }
+  }
+
+  function remainingPayments(plan) {
+    if (!plan.installment || plan.installment <= 0) return 0;
+    return Math.ceil((plan.remaining - 0.0001) / plan.installment);
+  }
+
+  function dueInWindow(plans, days) {
+    var today = startOfDay(new Date());
+    var end = addDays(today, days);
+    var total = 0;
+    plans.forEach(function (plan) {
+      var due = parseDate(plan.nextDue);
+      if (!due) return;
+      var remaining = plan.remaining;
+      var guard = 0;
+      // The entered date is the next unpaid installment. If it is already
+      // past, count that one payment as due now, then resume the schedule
+      // on or after today — do not invent a chain of missed drafts.
+      if (due < today && remaining > 0.004) {
+        var overduePay = Math.min(plan.installment, remaining);
+        total += overduePay;
+        remaining -= overduePay;
+        due = nextDate(due, plan.frequency);
+        while (due < today && guard < 40) {
+          due = nextDate(due, plan.frequency);
+          guard += 1;
+        }
+      }
+      guard = 0;
+      while (remaining > 0.004 && guard < 80) {
+        if (due > end) break;
+        var payment = Math.min(plan.installment, remaining);
+        total += payment;
+        remaining -= payment;
+        due = nextDate(due, plan.frequency);
+        guard += 1;
+      }
+    });
+    return total;
+  }
+
+  function biweeklyEquivalent(plans) {
+    return plans.reduce(function (sum, plan) {
+      var freq = FREQ[plan.frequency] || FREQ.biweekly;
+      return sum + plan.installment * (freq.perYear / 26);
+    }, 0);
+  }
+
+  function estimatedPayoffDate(plan, extraPerPeriod) {
+    extraPerPeriod = extraPerPeriod || 0;
+    var remaining = plan.remaining;
+    var payment = plan.installment + extraPerPeriod;
+    if (payment <= 0) return null;
+    var due = parseDate(plan.nextDue) || startOfDay(new Date());
+    var today = startOfDay(new Date());
+    if (due < today) due = today;
+    var guard = 0;
+    while (remaining > 0.004 && guard < 400) {
+      remaining -= Math.min(payment, remaining);
+      if (remaining <= 0.004) return due;
+      due = nextDate(due, plan.frequency);
+      guard += 1;
+    }
+    return due;
+  }
+
+  function snowball(plans, extraBiweekly) {
+    extraBiweekly = extraBiweekly || 0;
+    var sorted = plans.slice().sort(function (a, b) {
+      if (a.remaining !== b.remaining) return a.remaining - b.remaining;
+      return a.installment - b.installment;
+    });
+    // Convert a biweekly extra into an approximate per-period extra for the
+    // current target plan, based on that plan's frequency.
+    return sorted.map(function (plan, index) {
+      var extra = 0;
+      if (index === 0 && extraBiweekly > 0) {
+        var freq = FREQ[plan.frequency] || FREQ.biweekly;
+        extra = extraBiweekly * (26 / freq.perYear);
+      }
+      return {
+        plan: plan,
+        paymentsLeft: remainingPayments(plan),
+        payoff: estimatedPayoffDate(plan, extra),
+        extra: extra,
+      };
+    });
+  }
+
+  function hasOverdue(plan) {
+    var due = parseDate(plan.nextDue);
+    if (!due) return false;
+    return due < startOfDay(new Date());
+  }
+
+  var SAMPLE = [
+    { id: uid(), store: "Target (clothes)", provider: "Klarna", remaining: 84, installment: 21, frequency: "biweekly", nextDue: null },
+    { id: uid(), store: "Walmart (household)", provider: "Afterpay", remaining: 60, installment: 30, frequency: "biweekly", nextDue: null },
+    { id: uid(), store: "Laptop stand", provider: "Affirm", remaining: 180, installment: 45, frequency: "monthly", nextDue: null },
+  ];
+
+  function withSampleDates(list) {
+    var today = startOfDay(new Date());
+    return list.map(function (p, i) {
+      var copy = Object.assign({}, p, { id: uid() });
+      copy.nextDue = iso(addDays(today, 3 + i * 5));
+      return copy;
+    });
+  }
+
+  function iso(d) {
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+
+  function init(root) {
+    if (!root) return;
+    var money = window.SMT ? window.SMT.money : function (n) { return "$" + n.toFixed(2); };
+    var parseMoney = window.SMT ? window.SMT.parseMoney : parseFloat;
+
+    var plans = loadPlans();
+    var editingId = null;
+
+    var form = root.querySelector("[data-bnpl-form]");
+    var listEl = root.querySelector("[data-bnpl-list]");
+    var resultsEl = root.querySelector("[data-bnpl-results]");
+    var extraInput = root.querySelector("[data-bnpl-extra]");
+
+    function readForm() {
+      var fd = new FormData(form);
+      return {
+        id: editingId || uid(),
+        store: String(fd.get("store") || "").trim(),
+        provider: String(fd.get("provider") || "Other").trim(),
+        remaining: Math.max(0, parseMoney(fd.get("remaining"))),
+        installment: Math.max(0, parseMoney(fd.get("installment"))),
+        frequency: String(fd.get("frequency") || "biweekly"),
+        nextDue: String(fd.get("nextDue") || ""),
+      };
+    }
+
+    function resetForm() {
+      editingId = null;
+      form.reset();
+      form.querySelector("[data-bnpl-submit]").textContent = "Add plan";
+      form.querySelector("[data-bnpl-cancel]").hidden = true;
+    }
+
+    function fillForm(plan) {
+      editingId = plan.id;
+      form.store.value = plan.store;
+      form.provider.value = plan.provider;
+      form.remaining.value = plan.remaining;
+      form.installment.value = plan.installment;
+      form.frequency.value = plan.frequency;
+      form.nextDue.value = plan.nextDue || "";
+      form.querySelector("[data-bnpl-submit]").textContent = "Save changes";
+      form.querySelector("[data-bnpl-cancel]").hidden = false;
+      form.store.focus();
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var plan = readForm();
+      if (!plan.store) {
+        form.store.reportValidity ? form.store.reportValidity() : alert("Add a store or description.");
+        return;
+      }
+      if (plan.remaining <= 0 || plan.installment <= 0) {
+        alert("Enter a remaining balance and an installment amount greater than zero.");
+        return;
+      }
+      if (plan.installment > plan.remaining) plan.installment = plan.remaining;
+      var idx = plans.findIndex(function (p) { return p.id === plan.id; });
+      if (idx >= 0) plans[idx] = plan;
+      else plans.push(plan);
+      savePlans(plans);
+      resetForm();
+      render();
+    });
+
+    form.querySelector("[data-bnpl-cancel]").addEventListener("click", function () {
+      resetForm();
+    });
+
+    root.querySelector("[data-bnpl-sample]").addEventListener("click", function () {
+      if (plans.length && !confirm("Replace your current list with a short sample household?")) return;
+      plans = withSampleDates(SAMPLE);
+      savePlans(plans);
+      render();
+    });
+
+    root.querySelector("[data-bnpl-clear]").addEventListener("click", function () {
+      if (!plans.length) return;
+      if (!confirm("Clear all BNPL plans from this browser?")) return;
+      plans = [];
+      savePlans(plans);
+      resetForm();
+      render();
+    });
+
+    if (extraInput) {
+      extraInput.addEventListener("input", render);
+    }
+
+    function renderList() {
+      if (!plans.length) {
+        listEl.innerHTML = '<div class="empty-state">No plans yet. Add each Klarna, Afterpay, Affirm, or PayPal Pay-in-4 plan you still owe, or load a sample to see how the math works.</div>';
+        return;
+      }
+      listEl.innerHTML = plans.map(function (p) {
+        var overdue = hasOverdue(p) ? '<span class="overdue-flag">Past due</span>' : "";
+        var dueLabel = p.nextDue ? fmtDate(parseDate(p.nextDue)) : "No due date";
+        var freq = (FREQ[p.frequency] || FREQ.biweekly).label;
+        return (
+          '<article class="plan-card" data-id="' + p.id + '">' +
+            '<div class="plan-card-top">' +
+              '<div class="plan-store">' + escapeHtml(p.store) + overdue + "</div>" +
+              '<div class="plan-provider">' + escapeHtml(p.provider) + "</div>" +
+            "</div>" +
+            '<div class="plan-meta">' + money(p.remaining) + " left · " + money(p.installment) + " " + freq.toLowerCase() + " · next due " + dueLabel + "</div>" +
+            '<div class="plan-actions">' +
+              '<button type="button" data-edit>Edit</button>' +
+              '<button type="button" data-delete>Remove</button>' +
+            "</div>" +
+          "</article>"
+        );
+      }).join("");
+
+      listEl.querySelectorAll("[data-edit]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.closest("[data-id]").getAttribute("data-id");
+          var plan = plans.find(function (p) { return p.id === id; });
+          if (plan) fillForm(plan);
+        });
+      });
+      listEl.querySelectorAll("[data-delete]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.closest("[data-id]").getAttribute("data-id");
+          plans = plans.filter(function (p) { return p.id !== id; });
+          savePlans(plans);
+          if (editingId === id) resetForm();
+          render();
+        });
+      });
+    }
+
+    function renderResults() {
+      var total = plans.reduce(function (s, p) { return s + p.remaining; }, 0);
+      var d14 = dueInWindow(plans, 14);
+      var d30 = dueInWindow(plans, 30);
+      var bi = biweeklyEquivalent(plans);
+      var overdueCount = plans.filter(hasOverdue).length;
+      var extra = extraInput ? parseMoney(extraInput.value) : 0;
+      var order = snowball(plans, extra);
+
+      var overdueNote = overdueCount
+        ? '<p class="help" style="color:var(--terracotta)"><strong>' + overdueCount + " plan" + (overdueCount > 1 ? "s are" : " is") + " past due.</strong> Treat those as part of what is due now, and contact the provider if you need a new date.</p>"
+        : "";
+
+      var orderHtml;
+      if (!plans.length) {
+        orderHtml = '<div class="empty-state">Add a plan to see your snowball order.</div>';
+      } else {
+        orderHtml = '<ol class="order-list">' + order.map(function (item, i) {
+          var p = item.plan;
+          var date = item.payoff ? fmtDate(item.payoff) : "—";
+          var extraNote = item.extra ? " including your extra toward this one" : " at the scheduled installment";
+          return (
+            '<li class="order-item">' +
+              '<span class="order-num">' + (i + 1) + "</span>" +
+              "<div><strong>" + escapeHtml(p.store) + "</strong><span>" + item.paymentsLeft + " payment" + (item.paymentsLeft === 1 ? "" : "s") + " left · payoff about " + date + extraNote + "</span></div>" +
+              "<div>" + money(p.remaining) + "</div>" +
+            "</li>"
+          );
+        }).join("") + "</ol>";
+      }
+
+      resultsEl.innerHTML =
+        '<div class="stat-grid">' +
+          stat("Total remaining", money(total), plans.length ? plans.length + " active plan" + (plans.length === 1 ? "" : "s") : "Add a plan to start", "") +
+          stat("Due in the next 14 days", money(d14), "Actual payments that fall in the next two weeks", d14 > 0 && d14 >= bi ? "warn" : "") +
+          stat("Due in the next 30 days", money(d30), "Includes every installment dated in the next month", "") +
+          stat("Typical biweekly hit", money(bi), "Your installment load converted to a two-week rhythm", "") +
+        "</div>" +
+        overdueNote +
+        "<h3>Snowball order — smallest balance first</h3>" +
+        '<p class="help" style="margin-top:-0.4rem;margin-bottom:0.8rem">Most BNPL plans are 0% if you pay on time, so paying the smallest remaining balance first usually frees up a payment slot the fastest. Order does not change the total you owe — it changes how quickly individual plans disappear.</p>' +
+        orderHtml;
+    }
+
+    function stat(label, value, hint, klass) {
+      return (
+        '<div class="stat"><span class="stat-label">' + label + '</span>' +
+        '<span class="stat-value' + (klass ? " " + klass : "") + '">' + value + "</span>" +
+        (hint ? '<span class="stat-hint">' + hint + "</span>" : "") +
+        "</div>"
+      );
+    }
+
+    function render() {
+      renderList();
+      renderResults();
+    }
+
+    render();
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  window.initBnplCalculator = init;
+
+  function boot() {
+    document.querySelectorAll("[data-bnpl-calculator]").forEach(init);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
+
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "smt-llc-inputs-v1";
+
+  function services() {
+    var cfg = window.SITE_CONFIG || {};
+    return cfg.services || {};
+  }
+
+  function loadInputs() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveInputs(data) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) { /* ignore */ }
+  }
+
+  function year1Total(svc, stateFee, includeRa) {
+    var total = (svc.packagePrice || 0) + stateFee;
+    if (includeRa) total += (svc.raYear1 || 0);
+    return total;
+  }
+
+  function year2Total(svc, annualState, includeRa) {
+    var total = annualState || 0;
+    if (includeRa) total += (svc.raRenewal || 0);
+    return total;
+  }
+
+  function populateStates(select, preferred) {
+    var data = window.LLC_FEES;
+    if (!data || !data.states) return;
+    select.innerHTML = "";
+    var placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Choose a state";
+    select.appendChild(placeholder);
+
+    // Pin Arkansas at the top as a courtesy for this brand, then A–Z including DC.
+    var states = data.states.slice().sort(function (a, b) {
+      if (a.code === "AR") return -1;
+      if (b.code === "AR") return 1;
+      return a.name.localeCompare(b.name);
+    });
+
+    states.forEach(function (s) {
+      var opt = document.createElement("option");
+      opt.value = s.code;
+      var pin = s.code === "AR" ? " — often searched here" : "";
+      opt.textContent = s.name + " · " + s.feeLabel + pin;
+      select.appendChild(opt);
+    });
+
+    if (preferred) select.value = preferred;
+  }
+
+  function renderComparisonCards(mount, state, monthly, includeRa) {
+    if (!mount) return;
+    var money = window.SMT.money;
+    var stateFee = state ? state.onlineFee : 0;
+    var svc = services();
+    var diyYear1 = stateFee;
+    var diyNote = state
+      ? "You pay only the state fee if you file yourself and serve as your own registered agent (allowed in most states if you have a physical in-state street address). Your home address may appear on the public record."
+      : "Pick a state in the calculator to see exact numbers.";
+
+    var cards = [
+      {
+        id: "diy",
+        klass: "diy",
+        kicker: "Always an option",
+        name: "Do it yourself with your state",
+        price: state ? money(diyYear1) : "State fee only",
+        priceSub: state ? "year one, if you are your own agent" : "+ your official filing fee",
+        body: diyNote,
+        bullets: [
+          "File Articles / Certificate of Organization with your Secretary of State.",
+          "Get an EIN free at IRS.gov — you do not need to pay a service for this.",
+          "Cheapest path when you are comfortable with the paperwork.",
+        ],
+        href: state ? state.sosUrl : "#llc-calculator",
+        cta: state ? "File with " + state.sosName : "Pick a state first",
+        external: !!state,
+        affiliate: null,
+      },
+      cardFromService(svc.northwest, "northwest", "Often the lower ongoing cost", state, stateFee, includeRa),
+      cardFromService(svc.zenbusiness, "zenbusiness", "Lowest advertised formation fee", state, stateFee, includeRa),
+      cardFromService(svc.legalzoom, "legalzoom", "Known brand, watch add-ons", state, stateFee, includeRa),
+    ];
+
+    mount.innerHTML = cards.map(function (c) {
+      if (!c) return "";
+      var rel = c.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+      var data = c.affiliate ? ' data-affiliate="' + c.affiliate + '"' : "";
+      return (
+        '<article class="compare-card' + (c.klass ? " " + c.klass : "") + '">' +
+          '<div class="compare-kicker">' + escapeHtml(c.kicker) + "</div>" +
+          "<h3>" + escapeHtml(c.name) + "</h3>" +
+          '<div class="compare-price">' + c.price + (c.priceSub ? " <span>" + escapeHtml(c.priceSub) + "</span>" : "") + "</div>" +
+          (c.footnote ? '<p class="price-footnote">' + escapeHtml(c.footnote) + "</p>" : "") +
+          "<p>" + escapeHtml(c.body) + "</p>" +
+          "<ul>" + c.bullets.map(function (b) { return "<li>" + escapeHtml(b) + "</li>"; }).join("") + "</ul>" +
+          '<a class="btn ' + (c.klass === "diy" ? "btn-secondary" : "btn-primary") + ' btn-block" href="' + escapeHtml(c.href) + '"' + rel + data + ">" + escapeHtml(c.cta) + "</a>" +
+        "</article>"
+      );
+    }).join("");
+
+    if (window.SMT) window.SMT.wireLinks(mount);
+  }
+
+  function cardFromService(svc, key, kicker, state, stateFee, includeRa) {
+    if (!svc) return null;
+    var money = window.SMT.money;
+    var y1 = state ? year1Total(svc, stateFee, includeRa) : null;
+    var raBit = includeRa
+      ? (svc.raYear1 === 0 ? "including first-year registered agent" : "including a typical first-year registered agent")
+      : "plus registered agent if you add one";
+    return {
+      id: key,
+      kicker: kicker,
+      name: svc.name,
+      price: y1 === null ? money(svc.packagePrice) : money(y1),
+      priceSub: state ? "est. year one" : "package, plus state fees",
+      footnote: state
+        ? (svc.packageName + " at " + money(svc.packagePrice) + " + " + money(stateFee) + " state fee" + (includeRa ? " + agent " + (svc.raYear1 === 0 ? "included" : money(svc.raYear1)) : "") + ". Year 2+ agent: " + money(svc.raRenewal) + ".")
+        : "Prices are plus your state's filing fee and were typical advertised rates in late 2026.",
+      body: svc.notes,
+      bullets: [
+        "State filing fee is always extra — the service does not replace it.",
+        svc.raYear1 === 0 ? "Registered agent is included for year one, then " + money(svc.raRenewal) + "/year." : "Registered agent is a separate add-on, typically " + money(svc.raRenewal) + "/year after any intro rate.",
+        "Useful if you want a commercial agent, help with paperwork, or to keep your home address off the public record.",
+      ],
+      href: window.SMT ? window.SMT.resolveLink(key) : "#",
+      cta: "See " + svc.name,
+      external: true,
+      affiliate: key,
+    };
+  }
+
+  function init(root) {
+    if (!root || !window.LLC_FEES) return;
+    var money = window.SMT.money;
+    var parseMoney = window.SMT.parseMoney;
+    var saved = loadInputs();
+
+    var stateSelect = root.querySelector("[data-llc-state]");
+    var revenueInput = root.querySelector("[data-llc-revenue]");
+    var saleInput = root.querySelector("[data-llc-sale]");
+    var includeRa = root.querySelector("[data-llc-include-ra]");
+    var results = root.querySelector("[data-llc-results]");
+    var compareMount = document.querySelector("[data-compare-cards]");
+
+    populateStates(stateSelect, saved.state || "AR");
+    if (saved.revenue != null && revenueInput) revenueInput.value = saved.revenue;
+    if (saved.sale != null && saleInput) saleInput.value = saved.sale;
+    if (includeRa && saved.includeRa === false) includeRa.checked = false;
+
+    function current() {
+      return {
+        state: stateSelect.value,
+        revenue: parseMoney(revenueInput && revenueInput.value),
+        sale: parseMoney(saleInput && saleInput.value),
+        includeRa: includeRa ? includeRa.checked : true,
+      };
+    }
+
+    function render() {
+      var input = current();
+      saveInputs(input);
+      var state = window.LLC_FEES.byCode(input.state);
+      var inc = input.includeRa;
+      renderComparisonCards(compareMount, state, input.revenue, inc);
+
+      if (!state) {
+        results.innerHTML = '<div class="empty-state">Choose a state to see filing fees, first-year totals, and how many sales would cover the cost.</div>';
+        return;
+      }
+
+      var fee = state.onlineFee;
+      var svc = services();
+      var rows = [
+        { name: "DIY with " + state.name, y1: fee, y2: state.annualCost || 0, note: "Assumes you serve as your own registered agent." },
+        svc.northwest && { name: svc.northwest.name, y1: year1Total(svc.northwest, fee, inc), y2: year2Total(svc.northwest, state.annualCost, inc), note: inc && svc.northwest.raYear1 === 0 ? "Agent included in year one." : "" },
+        svc.zenbusiness && { name: svc.zenbusiness.name + " Starter", y1: year1Total(svc.zenbusiness, fee, inc), y2: year2Total(svc.zenbusiness, state.annualCost, inc), note: "" },
+        svc.legalzoom && { name: svc.legalzoom.name + " Basic", y1: year1Total(svc.legalzoom, fee, inc), y2: year2Total(svc.legalzoom, state.annualCost, inc), note: "" },
+      ].filter(Boolean);
+
+      var cheapest = rows.reduce(function (a, b) { return a.y1 <= b.y1 ? a : b; });
+      var months = input.revenue > 0 ? Math.ceil((cheapest.y1 / input.revenue) * 10) / 10 : null;
+      var sales = input.sale > 0 ? Math.ceil(cheapest.y1 / input.sale) : null;
+
+      var annualCallout = state.annualNote
+        ? '<div class="callout"><strong>After year one.</strong> ' + escapeHtml(state.annualNote) + "</div>"
+        : "";
+      var extraNotes = state.notes
+        ? '<p class="help">' + escapeHtml(state.notes) + "</p>"
+        : "";
+
+      var beHtml = "";
+      if (input.revenue > 0 || input.sale > 0) {
+        beHtml = '<div class="stat-grid">' +
+          (input.revenue > 0
+            ? stat("Months of revenue to cover the cheapest year-one path", months < 1 ? "Under 1 month" : months + (months === 1 ? " month" : " months"), money(input.revenue) + " typical monthly side-hustle revenue vs. " + money(cheapest.y1) + " (" + cheapest.name + ")", "ok")
+            : "") +
+          (input.sale > 0
+            ? stat("Sales to cover the cheapest year-one path", String(sales) + (sales === 1 ? " sale" : " sales"), "At " + money(input.sale) + " per sale, before other expenses and taxes", "ok")
+            : "") +
+        "</div>";
+        if (input.revenue > 0 && months <= 1) {
+          beHtml += '<p class="help">At this revenue level, the state filing fee itself is a small, one-time speed bump. The number to watch is any annual franchise tax or report (and a registered agent, if you hire one).</p>';
+        }
+      } else {
+        beHtml = '<p class="help">Enter monthly revenue or an average sale amount to see how quickly the cheapest path pays for itself.</p>';
+      }
+
+      var table = '<div class="table-wrap"><table class="plain"><thead><tr><th>Path</th><th>Est. year one</th><th>Typical year two (state + agent if included)</th></tr></thead><tbody>' +
+        rows.map(function (r) {
+          return "<tr><td><strong>" + escapeHtml(r.name) + "</strong>" + (r.note ? "<br><span class='fine'>" + escapeHtml(r.note) + "</span>" : "") + "</td><td>" + money(r.y1) + "</td><td>" + money(r.y2) + "</td></tr>";
+        }).join("") +
+        "</tbody></table></div>";
+
+      results.innerHTML =
+        '<div class="fee-box">' +
+          "<h3>" + escapeHtml(state.name) + " LLC filing fee</h3>" +
+          '<div class="stat-value">' + escapeHtml(state.feeLabel) + "</div>" +
+          '<p class="help">This calculator uses <strong>' + money(fee) + "</strong> as the typical online formation total a filer actually pays the state" +
+          (state.paperFee !== state.onlineFee ? " (paper is " + money(state.paperFee) + ")" : "") +
+          '. <a class="sos-link" href="' + escapeHtml(state.sosUrl) + '" target="_blank" rel="noopener noreferrer">Confirm on the official ' + escapeHtml(state.sosName) + " site</a>.</p>" +
+          extraNotes +
+        "</div>" +
+        annualCallout +
+        beHtml +
+        "<h3>Year-one and year-two snapshot</h3>" +
+        table +
+        '<p class="fine">' + escapeHtml(window.LLC_FEES.disclaimer) + " Service prices were typical advertised rates in late 2026 and exclude optional extras such as expedited filing, operating agreements, websites, or attorney plans. Fees last reviewed " + escapeHtml(window.LLC_FEES.lastReviewed) + ".</p>";
+    }
+
+    ["change", "input"].forEach(function (evt) {
+      stateSelect.addEventListener(evt, render);
+      if (revenueInput) revenueInput.addEventListener(evt, render);
+      if (saleInput) saleInput.addEventListener(evt, render);
+      if (includeRa) includeRa.addEventListener(evt, render);
+    });
+
+    render();
+  }
+
+  function stat(label, value, hint, klass) {
+    return (
+      '<div class="stat"><span class="stat-label">' + label + '</span>' +
+      '<span class="stat-value' + (klass ? " " + klass : "") + '">' + value + "</span>" +
+      (hint ? '<span class="stat-hint">' + hint + "</span>" : "") +
+      "</div>"
+    );
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  window.initLlcCalculator = init;
+  window.renderLlcComparison = function (mount) {
+    var saved = loadInputs();
+    var state = window.LLC_FEES ? window.LLC_FEES.byCode(saved.state || "AR") : null;
+    renderComparisonCards(mount, state, saved.revenue, saved.includeRa !== false);
+  };
+
+  function boot() {
+    document.querySelectorAll("[data-llc-calculator]").forEach(init);
+    var compare = document.querySelector("[data-compare-cards]");
+    if (compare && !document.querySelector("[data-llc-calculator]")) {
+      window.renderLlcComparison(compare);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
+  </script>
+</body>
+</html>

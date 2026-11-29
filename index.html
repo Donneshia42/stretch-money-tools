@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BNPL Payoff & LLC Cost Calculators | Stretch the Money, Honey</title>
+  <meta name="description" content="Free, honest tools to untangle Klarna, Afterpay, and Affirm payments and estimate LLC startup costs in all 50 states — including Arkansas at $45 online.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="BNPL Payoff & LLC Cost Calculators | Stretch the Money, Honey">
+  <meta property="og:description" content="Free, honest tools to untangle Klarna, Afterpay, and Affirm payments and estimate LLC startup costs in all 50 states — including Arkansas at $45 online.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f6f0e4">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;1,9..144,450;1,9..144,560&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+  <script src="config.js" defer></script>
+  <script src="js/site.js" defer></script>
+    <script src="js/llc-fees.js" defer></script>
+  <script src="js/bnpl-calculator.js" defer></script>
+  <script src="js/llc-calculator.js" defer></script>
+
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="disclosure-banner"><div class="wrap" data-disclosure>Disclosure: Some links on this page are affiliate links. If you click and purchase, we may earn a commission at no extra cost to you. We only recommend services we would explain to a friend, and we always include the option to file directly with your state. This site is for general information only and is not legal, tax, or financial advice.</div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="index.html">
+        <span class="wordmark-kicker">Money tools</span>
+        <span class="wordmark-name">Stretch the Money, <em>Honey</em></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle-bars"></span></button>
+      <nav class="site-nav" id="site-nav">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="calculators/bnpl.html">BNPL calculator</a></li>
+          <li><a href="calculators/llc.html">LLC calculator</a></li>
+          <li><a href="blog/index.html">Blog</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">Free money tools</p>
+          <h1>Untangle the payments. Price the LLC. Keep more of your money.</h1>
+          <p class="lede">Two honest calculators for stacked buy-now-pay-later bills and 50-state LLC startup costs, plus a straight comparison of formation services — including the option to file with your state yourself.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#bnpl-calculator">Open the BNPL planner</a>
+            <a class="btn btn-secondary" href="#llc-calculator">Estimate LLC cost</a>
+          </div>
+        </div>
+        <aside class="hero-aside">
+          <h2>What you can do here in five minutes</h2>
+          <ol>
+            <li>Add your Klarna, Afterpay, Affirm, or PayPal plans and see what is due in the next 14 and 30 days.</li>
+            <li>Look up the official LLC filing fee for your state — Arkansas is $45 online or $50 on paper.</li>
+            <li>Compare DIY filing with well-known formation services, with no fake reviews and no invented stats.</li>
+          </ol>
+          <p class="aside-note">Your calculator numbers stay in your browser. We do not get a copy.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        
+    <section class="calc-shell" id="bnpl-calculator" data-bnpl-calculator>
+      <div class="calc-head">
+        <p class="kicker">Calculator 1</p>
+        <h2>BNPL payoff &amp; cashflow planner</h2>
+        <p>Add every active Klarna, Afterpay, Affirm, or PayPal Pay-in-4 plan. Your numbers stay in this browser only — nothing is uploaded or stored on a server.</p>
+      </div>
+      <div class="calc-body">
+        <div class="calc-form">
+          <h3>Add a plan</h3>
+          <form data-bnpl-form>
+            <div class="field">
+              <label for="bnpl-store">Store or description</label>
+              <input id="bnpl-store" name="store" type="text" required maxlength="80" placeholder="Target, Amazon, salon appointment…" autocomplete="off">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="bnpl-provider">Provider</label>
+                <select id="bnpl-provider" name="provider">
+                  <option>Klarna</option>
+                  <option>Afterpay</option>
+                  <option>Affirm</option>
+                  <option>PayPal Pay-in-4</option>
+                  <option>Zip</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bnpl-frequency">How often it bills</label>
+                <select id="bnpl-frequency" name="frequency">
+                  <option value="biweekly">Every 2 weeks</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="monthly">Monthly</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row-3">
+              <div class="field">
+                <label for="bnpl-remaining">Remaining balance</label>
+                <input id="bnpl-remaining" name="remaining" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="84.00">
+              </div>
+              <div class="field">
+                <label for="bnpl-installment">Installment amount</label>
+                <input id="bnpl-installment" name="installment" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="21.00">
+              </div>
+              <div class="field">
+                <label for="bnpl-due">Next due date</label>
+                <input id="bnpl-due" name="nextDue" type="date" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" data-bnpl-submit>Add plan</button>
+            <button type="button" class="btn btn-ghost btn-small" data-bnpl-cancel hidden>Cancel edit</button>
+          </form>
+          <div style="display:flex;gap:0.5rem;margin-top:1rem;flex-wrap:wrap">
+            <button type="button" class="btn btn-secondary btn-small" data-bnpl-sample>Load a sample</button>
+            <button type="button" class="btn btn-secondary btn-small" data-bnpl-clear>Clear all</button>
+          </div>
+          <div class="plan-list" data-bnpl-list style="margin-top:1rem"></div>
+          <div class="field">
+            <label for="bnpl-extra">Optional: extra you can put toward the smallest plan, every two weeks</label>
+            <input id="bnpl-extra" data-bnpl-extra type="number" inputmode="decimal" min="0" step="1" placeholder="0">
+            <p class="help">We will estimate a faster payoff date for the first plan in your snowball. Scheduled payments on the other plans stay the same.</p>
+          </div>
+        </div>
+        <div class="calc-results">
+          <h3>Your snapshot</h3>
+          <div data-bnpl-results></div>
+        </div>
+      </div>
+    </section>
+
+        <div style="height:2rem"></div>
+        
+    <section class="calc-shell" id="llc-calculator" data-llc-calculator>
+      <div class="calc-head">
+        <p class="kicker">Calculator 2</p>
+        <h2>LLC startup cost &amp; break-even estimator</h2>
+        <p>Pick a state to see the typical official filing fee, a year-one comparison of DIY vs. well-known formation services, and how many sales it would take to cover the cheapest path.</p>
+      </div>
+      <div class="calc-body">
+        <div class="calc-form">
+          <h3>Your situation</h3>
+          <div class="field">
+            <label for="llc-state">State of formation</label>
+            <select id="llc-state" data-llc-state required></select>
+            <p class="help">Arkansas is pinned at the top because a lot of our readers start here. All 50 states and D.C. are in the list. Fees last reviewed November 2026.</p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="llc-revenue">Expected monthly side-hustle revenue</label>
+              <input id="llc-revenue" data-llc-revenue type="number" inputmode="decimal" min="0" step="1" placeholder="800">
+            </div>
+            <div class="field">
+              <label for="llc-sale">Optional: average sale amount</label>
+              <input id="llc-sale" data-llc-sale type="number" inputmode="decimal" min="0" step="1" placeholder="40">
+            </div>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" data-llc-include-ra checked>
+            <span>Include a typical registered agent in the service totals. (DIY still assumes you can be your own agent if your state allows it.)</span>
+          </label>
+          <p class="fine">This is an estimator, not a filing service and not legal advice. Confirm current fees on your Secretary of State’s official website before you pay anything.</p>
+        </div>
+        <div class="calc-results">
+          <h3>Your estimate</h3>
+          <div data-llc-results></div>
+        </div>
+      </div>
+    </section>
+
+      </div>
+    </section>
+
+    <section class="section section-alt" id="compare">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Comparison</p>
+          <h2>Best ways to form your LLC &amp; stretch your money</h2>
+          <p>Every service below charges its package price <strong>plus</strong> your official state filing fee. The cheapest honest option is often filing with your Secretary of State yourself. Services are worth it when you want convenience, a commercial registered agent, or help keeping a home address off the public record. Prices were typical advertised rates in late 2026 and can change at checkout.</p>
+        </div>
+        <div class="compare-grid" data-compare-cards></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Guides</p>
+          <h2>Start here if you want the longer version</h2>
+          <p>Short, practical articles you can also paste into a GoHighLevel blog post if you already have a site there.</p>
+        </div>
+        <div class="article-grid">
+          <a class="article-card" href="blog/untangle-klarna-afterpay-affirm-payments.html">
+            <p class="kicker">BNPL cashflow</p>
+            <h3>How to untangle multiple Klarna, Afterpay &amp; Affirm payments</h3>
+            <p>One list, one calendar, and a snowball order so due dates stop sneaking up on you.</p>
+            <span class="more">Read the guide</span>
+          </a>
+          <a class="article-card" href="blog/llc-cost-arkansas-2026.html">
+            <p class="kicker">Arkansas LLC costs</p>
+            <h3>How much does an LLC cost in Arkansas in 2026?</h3>
+            <p>$45 online, $50 on paper — and the $150 annual franchise tax many new owners miss. DIY vs. services, in real numbers.</p>
+            <span class="more">Read the guide</span>
+          </a>
+          <a class="article-card" href="blog/bnpl-vs-credit-cards-side-hustle.html">
+            <p class="kicker">Side-hustle cashflow</p>
+            <h3>BNPL vs. credit cards for side-hustle expenses</h3>
+            <p>When a split payment helps, when a card is cleaner, and a simple rule for protecting the next 30 days.</p>
+            <span class="more">Read the guide</span>
+          </a>
+        </div>
+        <div style="margin-top:2.2rem">
+      <aside class="cta-box" data-requires-link="newsletter">
+        <div>
+          <p class="kicker" style="color:#e8c888">From Stretch the Money, Honey</p>
+          <h2>Want more ways to stretch a dollar?</h2>
+          <p>Get practical money and side-hustle notes — the same straight talk as these tools. Free to join, easy to leave.</p>
+        </div>
+        <a class="btn btn-honey" data-config-link="newsletter" href="https://YOUR-BEACONS-OR-GHL-LINK">Get the money tips</a>
+      </aside>
+</div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="wordmark" href="index.html">
+            <span class="wordmark-kicker">Money tools</span>
+            <span class="wordmark-name">Stretch the Money, <em>Honey</em></span>
+          </a>
+          <p>Free calculators for stacked BNPL payments and LLC startup costs. Built to be useful first, and honest about how the site is supported.</p>
+        </div>
+        <div>
+          <h2>Tools</h2>
+          <ul>
+            <li><a href="calculators/bnpl.html">BNPL payoff planner</a></li>
+            <li><a href="calculators/llc.html">LLC cost estimator</a></li>
+            <li><a href="index.html#compare">LLC formation comparison</a></li>
+            <li><a href="blog/index.html">Guides</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Good to know</h2>
+          <ul>
+            <li><a href="about.html">About &amp; how we make money</a></li>
+            <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online" target="_blank" rel="noopener noreferrer">Get a free EIN from the IRS</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-fine">
+        <p data-disclosure>Disclosure: Some links on this page are affiliate links. If you click and purchase, we may earn a commission at no extra cost to you. We only recommend services we would explain to a friend, and we always include the option to file directly with your state. This site is for general information only and is not legal, tax, or financial advice.</p>
+        <p>&copy; <span data-year>2026</span> Stretch the Money, Honey. State LLC fees last reviewed November 2026. Always confirm current fees with your Secretary of State.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
