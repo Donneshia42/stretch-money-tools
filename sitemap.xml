@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://donneshia42.github.io/stretch-money-tools/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://donneshia42.github.io/stretch-money-tools/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://donneshia42.github.io/stretch-money-tools/calculators/bnpl.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://donneshia42.github.io/stretch-money-tools/calculators/llc.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://donneshia42.github.io/stretch-money-tools/blog/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://donneshia42.github.io/stretch-money-tools/blog/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://donneshia42.github.io/stretch-money-tools/blog/untangle-klarna-afterpay-affirm-payments.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://donneshia42.github.io/stretch-money-tools/blog/llc-cost-arkansas-2026.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://donneshia42.github.io/stretch-money-tools/blog/bnpl-vs-credit-cards-side-hustle.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://donneshia42.github.io/stretch-money-tools/blog/llc-cost-texas-2026.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://donneshia42.github.io/stretch-money-tools/about.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>
